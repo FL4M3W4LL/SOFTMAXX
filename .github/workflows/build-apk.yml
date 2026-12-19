@@ -27,9 +27,14 @@ jobs:
       - name: Extract Android project
         run: unzip -q SOFTMAX-android-project.zip -d build
 
+      - name: Install Gradle 8.7
+        run: |
+          curl -fL https://github.com/gradle/gradle-distributions/releases/download/v8.7.0/gradle-8.7-bin.zip -o /tmp/gradle-8.7.zip
+          unzip -q /tmp/gradle-8.7.zip -d /tmp
+
       - name: Build debug APK
         working-directory: build/SOFTMAX
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: /tmp/gradle-8.7/bin/gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
